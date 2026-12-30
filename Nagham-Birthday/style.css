@@ -2,7 +2,7 @@
 html,body{height:100%;overflow:hidden}
 body{background:radial-gradient(120% 90% at 50% 100%,#1b2f66,#0b1537 50%,#050a1c);color:#e9edf8;font-family:Didot,"Bodoni 72","Palatino Linotype",Georgia,serif;text-align:center}
 canvas{position:fixed;inset:0;width:100%;height:100%}
-#moon{position:fixed;top:9%;right:12%;width:64px;height:64px;border-radius:50%;box-shadow:-14px 8px 0 #eef1fa;filter:drop-shadow(0 0 18px #aebcf0);transform:rotate(-20deg)}
+#moon{position:fixed;top:calc(6px + env(safe-area-inset-top));right:8%;width:44px;height:44px;border-radius:50%;box-shadow:-14px 8px 0 #eef1fa;filter:drop-shadow(0 0 18px #aebcf0);transform:rotate(-20deg)}
 main{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;padding:calc(20px + env(safe-area-inset-top)) 24px calc(70px + env(safe-area-inset-bottom))}
 #env{position:relative;flex:none;width:min(82vw,340px);aspect-ratio:3/2;perspective:900px;filter:drop-shadow(0 20px 40px #000a);transition:opacity 1.6s,transform 1.6s}
 #env div{position:absolute;inset:0}
@@ -21,14 +21,23 @@ main{position:relative;height:100%;display:flex;flex-direction:column;align-item
 .name{font-size:clamp(3rem,15vw,5.5rem);letter-spacing:.08em;color:#ffe6a8;text-shadow:0 0 14px #ffcf6b,0 0 45px #ffb84d}
 .gold{color:#ffe9b5;font-size:1.12em}
 @keyframes in{from{opacity:0;transform:translateY(14px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
-#girl{width:min(66vw,290px,34vh);aspect-ratio:1;border-radius:50% 50% 14px 14px;border:1px solid #e8cd8a;outline:1px solid #e8cd8a66;outline-offset:8px;box-shadow:0 0 60px #7d97ff66;opacity:0;position:absolute;pointer-events:none;transition:opacity 2s}
-#girl.show{opacity:1;position:static;animation:float 6s ease-in-out infinite}
+/* Childhood photo: the frame and stars sit around it, never over it */
+#girl{width:min(68vw,300px,35vh);flex:none;padding:9px;position:absolute;opacity:0;pointer-events:none;transition:opacity 2.4s;border-radius:16px;border:1px solid #cfd8f0;background:#cfd8f01a;box-shadow:0 0 22px #dbe4ff55,0 0 70px #7d97ff55}
+#girl:before{content:"";position:absolute;inset:-7px;border:1px solid #cfd8f055;border-radius:21px}
+#girl img{display:block;width:100%;height:auto;border-radius:8px;filter:sepia(.07) contrast(.96) brightness(1.04)}
+#girl i{position:absolute;font-style:normal;color:#eef2ff;text-shadow:0 0 8px #fff;line-height:1;animation:tw 3.4s ease-in-out infinite}
+#girl i:nth-of-type(1){top:-17px;left:-13px;font-size:24px}
+#girl i:nth-of-type(2){top:-14px;right:-10px;font-size:18px;animation-delay:.8s}
+#girl i:nth-of-type(3){bottom:-14px;left:-10px;font-size:18px;animation-delay:1.6s}
+#girl i:nth-of-type(4){bottom:-17px;right:-13px;font-size:24px;animation-delay:2.4s}
+@keyframes tw{50%{opacity:.35}}
+#girl.show{opacity:1;position:relative;animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-12px)}}
 button{font:inherit;color:#fff4d6;background:#14225299;border:1px solid #d9b866;border-radius:40px;padding:14px 28px;min-height:48px;touch-action:manipulation;cursor:pointer}
 button:focus-visible{outline:3px solid #fff}
 nav{position:fixed;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px}
 nav button{padding:8px 16px;min-height:44px;font-size:.85rem;opacity:.75}
 .paused *{animation-play-state:paused!important}
-@media (max-height:520px){#env{width:240px}#girl.show{width:30vh}}
-@media (prefers-reduced-motion:reduce){.w{animation-name:fade}#girl.show{animation:none}#env,#env *,#text{transition-property:opacity!important}}
+@media (max-height:520px){#env{width:240px}#girl.show{width:28vh}}
+@media (prefers-reduced-motion:reduce){.w{animation-name:fade}#girl.show,#girl i{animation:none}#env,#env *,#text{transition-property:opacity!important}}
 @keyframes fade{to{opacity:1}}
