@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nagham, the little star</title>
+<meta name="claude:search" content="An animated birthday story for Nagham: a sealed envelope opens into a starry winter sky, with a photograph and short lines of text, then closes again.">
+<meta name="theme-color" content="#060c22"><link rel="stylesheet" href="style.css?v=4"></head><body>
+<canvas id="sky" aria-hidden="true"></canvas><div id="moon"></div>
+<main>
+ <div id="env" role="img" aria-label="A midnight blue envelope sealed with a star"><div class="letter"></div><div class="pocket"></div><div class="flap"></div><div class="seal">✦</div></div>
+ <div id="text" aria-live="polite"></div>
+ <figure id="girl"><div class="print"><img src="assets/nagham-photo.jpg" width="937" height="1002" alt="Black and white childhood photograph of Nagham, smiling"></div><i>✦</i><i>✧</i><i>✧</i><i>✦</i></figure>
+ <button id="open">Open your letter</button>
+ <button id="replay" hidden>Replay the story</button>
+</main>
+<nav hidden><button id="pause">Pause</button><button id="mute">Mute</button></nav>
+<audio id="music" src="assets/background-music.mp3" preload="auto" loop playsinline></audio>
+<script src="script.js?v=4"></script></body></html>
